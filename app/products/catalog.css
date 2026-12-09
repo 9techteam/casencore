@@ -1,0 +1,63 @@
+.catalog-page { padding-top: clamp(1.75rem, 4vw, 3.5rem); }
+.catalog-breadcrumb { margin-bottom: 1rem; }
+.catalog-breadcrumb [aria-current="page"] { color: var(--ink); }
+.catalog-heading {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(115deg, #142443, var(--hero) 75%);
+}
+.catalog-heading h1 {
+  font-family: Oxanium, 'Segoe UI', sans-serif;
+  font-weight: 750;
+  font-size: clamp(2.35rem, 6.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.catalog-heading p { max-width: 36rem; margin-top: 0.75rem; color: var(--muted); line-height: 1.6; }
+.catalog-sample { margin: 1.25rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
+.catalog-sample strong { color: var(--ink); }
+.catalog-filters {
+  display: grid;
+  gap: 0.85rem;
+  align-items: end;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.catalog-filters label { display: grid; min-width: 0; gap: 0.35rem; font-size: 0.875rem; font-weight: 650; }
+.catalog-filters input, .catalog-filters select {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #465571;
+  border-radius: 0.5rem;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.catalog-filters input::placeholder { color: var(--muted); }
+.catalog-results { margin-top: 1.5rem; }
+.catalog-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin-bottom: 0.75rem; }
+.catalog-results-heading h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.catalog-card { display: flex; flex-direction: column; }
+.catalog-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1.15rem; }
+.catalog-category { margin-bottom: 0.45rem; color: var(--accent); font-size: 0.875rem; font-weight: 700; }
+.catalog-card h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 750; }
+.catalog-card h3 a:hover { color: var(--accent); }
+.catalog-specs { margin: 1rem 0; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.catalog-specs div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.catalog-specs dt { color: var(--muted); }
+.catalog-specs dd { text-align: right; }
+.catalog-card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.8rem; margin-top: auto; }
+.catalog-card-actions .text-link, .catalog-card-actions .button { font-size: 0.875rem; }
+.catalog-empty { padding: 2rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); color: var(--muted); }
+
+@media (width >= 40rem) {
+  .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width >= 64rem) {
+  .catalog-filters { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+}
