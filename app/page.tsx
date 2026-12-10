@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { BrandStrip } from './brand-strip';
 import { BuildGuide } from './build-guide';
 import { BuildReels } from './build-reels';
 import { ComponentShowcase } from './component-showcase';
@@ -35,6 +36,7 @@ export default function Home() {
   return (
     <main id="main">
       <StudioHero />
+      <BrandStrip />
       <BuildGuide whatsappNumber={whatsappNumber} />
       <PcFinder whatsappNumber={whatsappNumber} />
       <ComponentShowcase whatsappNumber={whatsappNumber} />

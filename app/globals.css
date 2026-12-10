@@ -525,12 +525,46 @@ nav a:hover { color: var(--accent); }
 .reel-modal-specs li::marker { color: var(--accent); }
 .reel-modal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: auto; padding-top: 0.5rem; }
 
+/* Multi-brand strip */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.brand-tile {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
+}
+.brand-tile strong {
+  font-family: Oxanium, 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.brand-tile span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.brand-tile:hover, .brand-tile:focus-visible {
+  border-color: var(--accent);
+  background: #121c30;
+}
+.brand-tile:hover strong { color: var(--accent); }
+
 @media (width >= 40rem) {
+  .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reel-modal { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
 @media (width >= 64rem) {
+  .brands-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .finder-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
   .standards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .reels-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

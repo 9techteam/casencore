@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { buildQueryParams, exampleBuilds, resolveBuildDetails } from './builds/builds';
 
 type UseCase = 'gaming' | 'creative' | 'development' | 'office';
-type Tier = 'value' | 'balanced';
+type Tier = 'value-engineered' | 'balanced' | 'flagship';
 type Style = 'rgb' | 'stealth';
 type GraphicsNeed = 'dedicated' | 'integrated';
 
@@ -16,9 +16,10 @@ const useCaseOptions: ReadonlyArray<{ value: UseCase; label: string }> = [
   { value: 'office', label: 'Home & Office' },
 ];
 
-const tierOptions: ReadonlyArray<{ value: Tier; label: string }> = [
-  { value: 'balanced', label: 'AM5 / Upgrade-ready' },
-  { value: 'value', label: 'Value-focused' },
+const tierOptions: ReadonlyArray<{ value: Tier; label: string; note: string }> = [
+  { value: 'value-engineered', label: 'Value-Engineered', note: 'Maximum performance per rupee with smart value components.' },
+  { value: 'balanced', label: 'Balanced Branded', note: 'Popular global brands (MSI, Gigabyte, Corsair, Kingston) with solid warranty.' },
+  { value: 'flagship', label: 'Flagship / Studio', note: 'Top-tier global hardware (ASUS, Corsair, Samsung Pro, NZXT) for heavy workloads.' },
 ];
 
 const styleOptions: ReadonlyArray<{ value: Style; label: string }> = [
@@ -33,7 +34,7 @@ const gpuOptions: ReadonlyArray<{ value: GraphicsNeed; label: string }> = [
 
 function recommendSlug(useCase: UseCase, tier: Tier, gpuNeed: GraphicsNeed) {
   if (useCase === 'creative') return 'editing-3d-workstation';
-  if (useCase === 'gaming') return tier === 'value' ? 'am4-value-gaming' : 'am5-gaming-rig';
+  if (useCase === 'gaming') return tier === 'value-engineered' ? 'am4-value-gaming' : 'am5-gaming-rig';
   if (useCase === 'development') return gpuNeed === 'dedicated' ? 'editing-3d-workstation' : 'developer-workstation';
   return gpuNeed === 'dedicated' ? 'am4-value-gaming' : 'quiet-office-pc';
 }
@@ -50,14 +51,14 @@ export function PcFinder({ whatsappNumber }: { whatsappNumber: string }) {
   const builderQuery = buildQueryParams(build.selection, true);
 
   const selectedUseLabel = useCaseOptions.find((item) => item.value === useCase)?.label ?? useCase;
-  const selectedTierLabel = tierOptions.find((item) => item.value === tier)?.label ?? tier;
+  const selectedTier = tierOptions.find((item) => item.value === tier) ?? tierOptions[1];
   const selectedStyleLabel = styleOptions.find((item) => item.value === style)?.label ?? style;
   const selectedGpuLabel = gpuOptions.find((item) => item.value === gpuNeed)?.label ?? gpuNeed;
 
   const whatsappMessage = [
     'Hi CaseNCore, I used the 1-minute PC Finder on your website.',
     `Main use: ${selectedUseLabel}`,
-    `Platform preference: ${selectedTierLabel}`,
+    `Component tier: ${selectedTier.label}`,
     `Look preference: ${selectedStyleLabel}`,
     `Graphics: ${selectedGpuLabel}`,
     '',
@@ -109,7 +110,7 @@ export function PcFinder({ whatsappNumber }: { whatsappNumber: string }) {
           </fieldset>
 
           <fieldset className="finder-group">
-            <legend>2. Platform &amp; budget direction</legend>
+            <legend>2. Component tier</legend>
             <div className="finder-options">
               {tierOptions.map((option) => (
                 <button
@@ -164,6 +165,9 @@ export function PcFinder({ whatsappNumber }: { whatsappNumber: string }) {
           <span className="finder-result-tag">Recommended starting point</span>
           <h3>{build.title}</h3>
           <p className="finder-result-summary">{build.summary}</p>
+          <p className="finder-style-note">
+            <strong>{selectedTier.label}:</strong> {selectedTier.note}
+          </p>
           <p className="finder-style-note">
             <strong>Style note:</strong>{' '}
             {style === 'stealth'

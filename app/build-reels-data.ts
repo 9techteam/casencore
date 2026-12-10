@@ -15,8 +15,8 @@ export type BuildReel = {
 
 export const assemblyStandards = [
   {
-    title: 'Sealed & verified parts',
-    description: 'Every build uses genuine components with original packaging and applicable brand warranty support.',
+    title: 'Transparent sourcing & warranty',
+    description: 'Every quote lists exact component models, condition (new sealed or verified value option), and applicable warranty upfront.',
   },
   {
     title: 'Clean cable management',

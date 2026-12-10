@@ -23,6 +23,13 @@ const preferredChannels = [
   'Either WhatsApp or call',
 ] as const;
 
+const componentTiers = [
+  'Balanced Branded (Global brands)',
+  'Value-Engineered (Budget focus)',
+  'Flagship / Studio Grade',
+  'Open to recommendation',
+] as const;
+
 export function ConsultationForm({
   whatsappNumber,
   phoneHref,
@@ -43,6 +50,7 @@ export function ConsultationForm({
       : inquiryTypes[0],
   );
   const [workload, setWorkload] = useState<string>(workloads[0]);
+  const [componentTier, setComponentTier] = useState<string>(componentTiers[0]);
   const [preferredChannel, setPreferredChannel] = useState<string>(preferredChannels[0]);
   const [budget, setBudget] = useState('');
   const [details, setDetails] = useState('');
@@ -76,6 +84,7 @@ export function ConsultationForm({
     `Preferred contact: ${preferredChannel}`,
     `Inquiry type: ${inquiryType}`,
     `Main use / workload: ${workload}`,
+    `Component tier: ${componentTier}`,
     `Estimated budget: ${budget.trim() || 'Looking for guidance'}`,
     '',
     `Games, apps, or parts requested: ${details.trim() || 'Will discuss on chat/call'}`,
@@ -212,19 +221,37 @@ export function ConsultationForm({
           </label>
         </div>
 
-        <label className="inquiry-field">
-          Approximate budget (optional)
-          <input
-            type="text"
-            value={budget}
-            maxLength={80}
-            placeholder="e.g. Around 200k–250k PKR, or open to recommendations"
-            onChange={(event) => {
-              setBudget(event.target.value);
-              setStatus('');
-            }}
-          />
-        </label>
+        <div className="inquiry-row">
+          <label className="inquiry-field">
+            Preferred component tier
+            <select
+              value={componentTier}
+              onChange={(event) => {
+                setComponentTier(event.target.value);
+                setStatus('');
+              }}
+            >
+              {componentTiers.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="inquiry-field">
+            Approximate budget (optional)
+            <input
+              type="text"
+              value={budget}
+              maxLength={80}
+              placeholder="e.g. Around 200k–250k PKR, or open to guidance"
+              onChange={(event) => {
+                setBudget(event.target.value);
+                setStatus('');
+              }}
+            />
+          </label>
+        </div>
 
         <label className="inquiry-field">
           Main games, software, monitor resolution, or part models *
