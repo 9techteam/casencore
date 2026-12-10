@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import logo from '../cnc-logo.png';
 import { contactEmail, displayPhoneNumber, emailHref, facebookUrl, phoneHref, whatsappLink } from './contact';
+import { MobileNav } from './mobile-nav';
 
 const navigation = [
   ['Example builds', '/builds'],
@@ -25,10 +26,13 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="shell header-inner">
           <BrandLogo />
-          <nav aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
-          <Link className="button header-cta" href="/pc-builder">PC Builder</Link>
+          <div className="header-actions">
+            <Link className="button header-cta" href="/pc-builder">PC Builder</Link>
+            <MobileNav items={navigation} />
+          </div>
         </div>
       </header>
     </>
