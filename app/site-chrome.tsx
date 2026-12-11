@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import logo from '../cnc-logo.png';
-import { contactEmail, displayPhoneNumber, emailHref, facebookUrl, phoneHref, whatsappLink } from './contact';
+import { contactEmail, displayPhoneNumber, emailHref, facebookUrl, instagramUrl, phoneHref, whatsappLink } from './contact';
 import { MobileNav } from './mobile-nav';
 
 const navigation = [
@@ -63,6 +63,19 @@ export function SiteFooter() {
                 <path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.42 1.45-1.42h1.55V4.68c-.27-.04-1.19-.12-2.26-.12-2.24 0-3.77 1.37-3.77 3.88v2.14H7.94v2.92h2.53V21h3.03Z" />
               </svg>
               <span>Facebook</span>
+            </a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CaseNCore on Instagram"
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.9" />
+                <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.9" />
+                <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+              </svg>
+              <span>Instagram</span>
             </a>
           </div>
         </div>

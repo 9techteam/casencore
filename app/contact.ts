@@ -18,6 +18,7 @@ export const displayPhoneNumber = phoneDigits === '923712439616'
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'info@casencore.com';
 export const emailHref = `mailto:${contactEmail}`;
 export const facebookUrl = 'https://www.facebook.com/casencore/';
+export const instagramUrl = 'https://www.instagram.com/casencore26/';
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
