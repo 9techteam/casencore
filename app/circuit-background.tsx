@@ -30,7 +30,7 @@ export function CircuitBackground() {
         <rect width="1600" height="1000" fill="url(#pcb-core-glow)" />
 
         {/* Central CPU Socket / Chipset Silhouette */}
-        <g className="pcb-socket" stroke="#31589e" strokeWidth="1.2">
+        <g className="pcb-socket" stroke="#254378" strokeWidth="1.2">
           <rect x="705" y="405" width="190" height="190" rx="14" fill="#0b1222" fillOpacity="0.45" />
           <rect x="725" y="425" width="150" height="150" rx="8" strokeDasharray="6 6" />
           <rect x="752" y="452" width="96" height="96" rx="6" stroke="#2c5394" />
@@ -43,7 +43,7 @@ export function CircuitBackground() {
         </g>
 
         {/* Secondary Chipset / VRM / RAM Slot Outlines */}
-        <g stroke="#294a85" strokeWidth="1.1">
+        <g stroke="#1f3866" strokeWidth="1.1">
           <rect x="970" y="390" width="22" height="220" rx="3" />
           <rect x="1006" y="390" width="22" height="220" rx="3" />
           <rect x="1042" y="390" width="22" height="220" rx="3" />
@@ -55,7 +55,7 @@ export function CircuitBackground() {
         </g>
 
         {/* Static Motherboard Base Traces (45-degree PCB routing) */}
-        <g className="pcb-traces-base" stroke="#2b4e8c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <g className="pcb-traces-base" stroke="#203a68" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           {/* Top-left bus */}
           <path d="M691 440 H580 L520 380 H360 L292 312 V294" />
           <path d="M691 460 H560 L495 395 H320 L250 325 H80" />
@@ -137,7 +137,7 @@ export function CircuitBackground() {
         </g>
 
         {/* Solder Vias / Nodes */}
-        <g className="pcb-vias" fill="#090b11" stroke="#3c73cc" strokeWidth="1.6">
+        <g className="pcb-vias" fill="#090b11" stroke="#2c5394" strokeWidth="1.6">
           <circle cx="580" cy="440" r="4" />
           <circle cx="360" cy="380" r="4" />
           <circle cx="670" cy="210" r="4" />
