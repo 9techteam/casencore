@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { CircuitBackground } from './circuit-background';
 import { SiteFooter, SiteHeader, SiteWhatsApp } from './site-chrome';
 import './globals.css';
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <CircuitBackground />
         <SiteHeader />
         {children}
         <SiteFooter />

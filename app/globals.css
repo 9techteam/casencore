@@ -33,6 +33,60 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.circuit-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.48;
+  mask-image: radial-gradient(circle at 50% 42%, #000 35%, transparent 96%);
+}
+.circuit-svg {
+  width: 100%;
+  height: 100%;
+}
+.site-header,
+.site-footer,
+main {
+  position: relative;
+  z-index: 1;
+}
+.site-header { z-index: 20; }
+
+.pcb-pulse {
+  stroke-dasharray: 110 950;
+  stroke-dashoffset: 1060;
+  opacity: 0.85;
+}
+.pcb-pulse-1 { animation: pcb-flow 7.5s linear infinite; }
+.pcb-pulse-2 { animation: pcb-flow 8.5s linear 1.2s infinite; }
+.pcb-pulse-3 { animation: pcb-flow 7s linear 2.4s infinite; }
+.pcb-pulse-4 { animation: pcb-flow 9s linear 0.6s infinite; }
+.pcb-pulse-5 { animation: pcb-flow 8s linear 3.1s infinite; }
+.pcb-pulse-6 { animation: pcb-flow 6.8s linear 1.8s infinite; }
+.pcb-pulse-7 { animation: pcb-flow 8.2s linear 4s infinite; }
+.pcb-pulse-8 { animation: pcb-flow 6.5s linear 2.7s infinite; }
+
+.pcb-led { opacity: 0.25; }
+.pcb-led-1 { animation: pcb-blink 3.2s ease-in-out infinite; }
+.pcb-led-2 { animation: pcb-blink 3.8s ease-in-out 0.9s infinite; }
+.pcb-led-3 { animation: pcb-blink 4.1s ease-in-out 1.7s infinite; }
+.pcb-led-4 { animation: pcb-blink 3.5s ease-in-out 2.3s infinite; }
+
+@keyframes pcb-flow {
+  from { stroke-dashoffset: 1060; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pcb-blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcb-pulse, .pcb-led { animation: none; }
+  .pcb-pulse { opacity: 0.25; stroke-dasharray: none; }
+}
+
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .shell { width: min(80rem, calc(100% - 2.5rem)); margin-inline: auto; }
 .home-section { margin-top: clamp(4rem, 8vw, 7rem); scroll-margin-top: 2rem; }
