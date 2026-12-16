@@ -39,7 +39,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.62;
+  opacity: 0.38;
   mask-image: radial-gradient(circle at 50% 42%, #000 35%, transparent 96%);
 }
 .circuit-svg {
@@ -57,7 +57,7 @@ main {
 .pcb-pulse {
   stroke-dasharray: 110 950;
   stroke-dashoffset: 1060;
-  opacity: 0.85;
+  opacity: 0.7;
 }
 .pcb-pulse-1 { animation: pcb-flow 7.5s linear infinite; }
 .pcb-pulse-2 { animation: pcb-flow 8.5s linear 1.2s infinite; }
