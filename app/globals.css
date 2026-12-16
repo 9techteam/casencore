@@ -39,7 +39,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.48;
+  opacity: 0.62;
   mask-image: radial-gradient(circle at 50% 42%, #000 35%, transparent 96%);
 }
 .circuit-svg {
