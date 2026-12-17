@@ -35,6 +35,30 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
+      <div className="service-perks-bar" role="region" aria-label="CaseNCore complimentary services">
+        <div className="shell service-perks-inner">
+          <ul className="service-perks-list">
+            <li>
+              <span className="perk-dot" aria-hidden="true" />
+              <strong>Free Consultation</strong>
+              <span>Expert build &amp; upgrade advice</span>
+            </li>
+            <li>
+              <span className="perk-dot" aria-hidden="true" />
+              <strong>Free Delivery</strong>
+              <span>Homes, offices &amp; institutes</span>
+            </li>
+            <li>
+              <span className="perk-dot" aria-hidden="true" />
+              <strong>Free Installation</strong>
+              <span>Complete on-site setup included</span>
+            </li>
+          </ul>
+          <Link className="service-perks-cta" href="/consultation">
+            Book free consultation →
+          </Link>
+        </div>
+      </div>
     </>
   );
 }

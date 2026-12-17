@@ -27,8 +27,8 @@ export const assemblyStandards = [
     description: 'We verify BIOS settings, fan curves, and load temperatures—and share a short test video before dispatch.',
   },
   {
-    title: 'Safe pickup & delivery',
-    description: 'Systems are packed with protective internal support and outer cushioning for safe local or inter-city handoff.',
+    title: 'Free delivery & installation',
+    description: 'Complimentary delivery and full on-site setup for homes, offices, studios, and educational institutes—plug in and start working.',
   },
 ] as const;
 

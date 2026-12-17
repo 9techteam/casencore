@@ -46,13 +46,13 @@ export default function Home() {
           <Image src="/studio/office.webp" alt="Modern office with matching desktop PC setups at shared desks" fill sizes="(min-width: 1360px) 600px, (min-width: 1024px) 46vw, 95vw" />
         </div>
         <div className="business-copy">
-          <p className="business-label">CaseNCore for businesses</p>
-          <h2 id="business-title">One office.<br />The right PC for each team.</h2>
-          <p>Outfitting a new office or upgrading an existing team? We can help plan the right PCs for each department and prepare a quote for the rollout.</p>
+          <p className="business-label">Offices, institutes &amp; studios</p>
+          <h2 id="business-title">Homes, offices &amp; institutes.<br />Delivered and installed free.</h2>
+          <p>Setting up a home studio, outfitting an office team, or equipping a training institute or computer lab? We plan the right PCs for each role with free consultation, free delivery, and free on-site installation.</p>
           <ul>
-            <li>Agree on a standard PC for everyday office work.</li>
-            <li>Specify workstations for design, editing, or engineering teams.</li>
-            <li>Share desk count, software, budget, and target dates for a quote.</li>
+            <li>Standardized desktops for offices, academies, and computer labs.</li>
+            <li>High-performance workstations for design, editing, or engineering teams.</li>
+            <li>Free delivery and complete on-site installation wherever you need them.</li>
           </ul>
           <div className="hero-actions">
             <a href={businessUrl} className="button">Discuss your office setup</a>
@@ -103,8 +103,8 @@ export default function Home() {
       </section>
       <section className="shell consultation" id="consultation" aria-labelledby="consultation-title">
         <div>
-          <h2 id="consultation-title">Talk through your build.</h2>
-          <p>Share your budget, what you’ll use the PC for, and any parts you already own.</p>
+          <h2 id="consultation-title">Start with a free consultation.</h2>
+          <p>Share your budget, what you’ll use the PC for, and any parts you already own—with free delivery and installation on complete builds.</p>
         </div>
         <div className="hero-actions">
           <a className="button" href={consultationUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>

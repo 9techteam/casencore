@@ -48,11 +48,63 @@ body {
 }
 .site-header,
 .site-footer,
+.service-perks-bar,
 main {
   position: relative;
   z-index: 1;
 }
 .site-header { z-index: 20; }
+
+.service-perks-bar {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #0d1628, #101c33 50%, #0d1628);
+}
+.service-perks-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+  padding-block: 0.55rem;
+}
+.service-perks-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.35rem;
+  font-size: 0.8125rem;
+}
+.service-perks-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.perk-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #3bd58c;
+  box-shadow: 0 0 8px #3bd58caa;
+  flex: none;
+}
+.service-perks-list strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.service-perks-list span:last-child {
+  color: var(--muted);
+}
+.service-perks-cta {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.service-perks-cta:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
 
 .pcb-pulse {
   stroke-dasharray: 110 950;

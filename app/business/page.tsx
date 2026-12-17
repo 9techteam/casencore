@@ -63,10 +63,10 @@ const teamProfiles = [
 ] as const;
 
 const rolloutSteps = [
-  ['01', 'Share teams & software', 'Tell us how many desks you are setting up and what apps each department runs daily.'],
+  ['01', 'Free consultation & planning', 'Tell us how many desks or lab seats you are setting up and what apps each team or course runs daily.'],
   ['02', 'Standardize 1–3 specs', 'We recommend repeatable configurations per role so spares, upgrades, and support stay simple.'],
   ['03', 'Confirm stock & quote', 'We verify component availability and send a clear, itemized quote tailored to your quantity and timeline.'],
-  ['04', 'Assembly & burn-in', 'Every tower is assembled cleanly, stress-tested, and checked before delivery or pickup.'],
+  ['04', 'Free delivery & installation', 'Every tower is stress-tested, delivered free to your office or institute, and installed ready to use.'],
 ] as const;
 
 const businessFaqs = [
@@ -101,10 +101,10 @@ export default function BusinessPage() {
 
       <header className="business-hero">
         <div className="business-hero-copy">
-          <p className="business-label">CaseNCore for businesses</p>
-          <h1>One office. The right PC for each team.</h1>
+          <p className="business-label">Offices, institutes &amp; teams</p>
+          <h1>One office or institute. The right PC for each seat.</h1>
           <p>
-            Setting up a new office, expanding a studio, or standardizing workstations across departments? We help plan reliable configurations for each role and prepare a clear rollout quote.
+            Setting up a new office, expanding a studio, or equipping a training institute or computer lab? We help plan reliable configurations for each role and include free consultation, free delivery, and free on-site installation.
           </p>
           <div className="hero-actions">
             <a className="button" href="#rollout-planner">Plan your rollout</a>
